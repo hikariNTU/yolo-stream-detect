@@ -1,0 +1,23 @@
+[project]
+name = "yolo-stream-detect"
+version = "0.1.0"
+description = "Real-time YOLO object detection microservice for camera streams"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ultralytics>=8.3.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "opencv-python>=4.10.0",
+    "pydantic-settings>=2.6.0",
+]
+
+[project.scripts]
+yolo-stream-detect = "yolo_stream_detect.main:run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/yolo_stream_detect"]
